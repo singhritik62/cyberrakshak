@@ -219,20 +219,19 @@ We welcome contributions from cybersecurity experts, developers, and concerned c
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
 
-- Indian cybersecurity community
-- Open-source ML models and datasets
-- Government agencies providing data
-- All contributors and users
 
 ## 📞 Contact
 
-- **Website**: https://cyberrakshak.com
-- **Email**: contact@cyberrakshak.com
-- **Twitter**: @cyberrakshak
-- **Emergency Hotline**: 1930 (Cyber Crime Helpline)
+* **Founder**: Ritik Singh
+* **GitHub**: https://github.com/singhritik62
+* **Email**: [singhritik62@gmail.com](mailto:singhritik62@gmail.com)
+* **X (Twitter)**: https://x.com/xghoul__
 
----
+🚨 **Report Cyber Crime (India)**
+
+* **Cyber Crime Portal**: https://cybercrime.gov.in
+* **Emergency Hotline**: 1930
+
 
 **Together, we can make India's cyberspace safer.** 🛡️🇮🇳
