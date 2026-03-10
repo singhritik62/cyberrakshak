@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cyberrakshak-config
+  namespace: cyberrakshak
+data:
+  NODE_ENV: "production"
+  MONGODB_URI: "mongodb://admin:cyberrakshak2024@mongodb:27017/cyberrakshak?authSource=admin"
+  REDIS_URL: "redis://redis:6379"
+  JWT_SECRET: "cyberrakshak-production-secret-key-2024"
+  FRONTEND_URL: "https://cyberrakshak.com"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cyberrakshak-secrets
+  namespace: cyberrakshak
+type: Opaque
+data:
+  mongo-password: Y3liZXJyYWtzaGFrMjAyNA==  # base64 encoded
+  jwt-secret: Y3liZXJyYWtzaGFrLXByb2R1Y3Rpb24tc2VjcmV0LWtleS0yMDI0  # base64 encoded

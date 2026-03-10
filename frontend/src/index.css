@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* GLOBAL */
+
+body{
+background: radial-gradient(circle at top,#0f172a,#020617);
+color:white;
+font-family: 'Poppins', sans-serif;
+overflow-x:hidden;
+animation: backgroundShift 20s ease-in-out infinite alternate;
+}
+
+/* Animated Background Shift */
+@keyframes backgroundShift {
+  0% { background: radial-gradient(circle at top,#0f172a,#020617); }
+  100% { background: radial-gradient(circle at bottom,#1e1b4b,#020617); }
+}
+
+/* CYBER GRID BACKGROUND */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:
+linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size:40px 40px;
+z-index:-1;
+animation: gridMove 10s linear infinite;
+}
+
+/* Moving Grid Animation */
+@keyframes gridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 40px; }
+}
+
+/* Scanning Line Effect */
+body::after{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:2px;
+background: linear-gradient(90deg, transparent, #22c55e, transparent);
+z-index:0;
+animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+/* GLASS UI PANELS */
+
+.glass{
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:12px;
+box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+transition: all 0.3s ease;
+}
+
+.glass:hover{
+border-color: rgba(34,197,94,0.3);
+box-shadow: 0 8px 32px rgba(34,197,94,0.2);
+}
+
+/* CARD HOVER EFFECT */
+
+.card-hover{
+transition:all .25s ease;
+}
+
+.card-hover:hover{
+transform:translateY(-5px) scale(1.02);
+border-color:#22c55e;
+box-shadow:0 0 10px rgba(34,197,94,0.5);
+}
+
+/* CYBER GLOW TEXT */
+
+.cyber-glow{
+color:#22c55e;
+text-shadow:
+0 0 5px #22c55e,
+0 0 10px #22c55e,
+0 0 20px #22c55e;
+animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% { text-shadow: 0 0 5px #22c55e, 0 0 10px #22c55e, 0 0 20px #22c55e; }
+  100% { text-shadow: 0 0 10px #22c55e, 0 0 20px #22c55e, 0 0 30px #22c55e; }
+}
+
+/* BUTTON STYLE */
+
+.btn-cyber{
+background:linear-gradient(45deg,#22c55e,#3b82f6);
+padding:10px 16px;
+border-radius:8px;
+font-weight:500;
+transition:all .3s;
+border: none;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+}
+
+.btn-cyber::before{
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transition: left 0.5s;
+}
+
+.btn-cyber:hover::before{
+left: 100%;
+}
+
+.btn-cyber:hover{
+box-shadow:0 0 12px #22c55e;
+transform:scale(1.05);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+width:6px;
+}
+
+::-webkit-scrollbar-track{
+background:#020617;
+}
+
+::-webkit-scrollbar-thumb{
+background:#22c55e;
+border-radius:10px;
+transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover{
+background:#16a34a;
+}
+
+/* MAP PANEL */
+
+.map-panel{
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.05);
+border-radius:12px;
+position: relative;
+overflow: hidden;
+}
+
+.map-panel::before{
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(45deg, transparent 30%, rgba(34,197,94,0.1) 50%, transparent 70%);
+animation: mapGlow 4s ease-in-out infinite;
+}
+
+@keyframes mapGlow {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Additional Cyber Effects */
+
+.neon-border{
+border: 2px solid #22c55e;
+box-shadow: 0 0 10px #22c55e, inset 0 0 10px rgba(34,197,94,0.1);
+}
+
+.pulse{
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+.flicker{
+animation: flicker 1.5s infinite alternate;
+}
+
+@keyframes flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+/* Responsive Enhancements */
+
+@media (max-width: 768px) {
+  body::after {
+    height: 1px;
+  }
+  .glass {
+    backdrop-filter: blur(8px);
+  }
+}

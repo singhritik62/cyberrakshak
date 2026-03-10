@@ -1,0 +1,100 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7-jammy
+    container_name: cyberrakshak-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: cyberrakshak2024
+      MONGO_INITDB_DATABASE: cyberrakshak
+    volumes:
+      - mongodb_data:/data/db
+      - ./docker/mongo-init:/docker-entrypoint-initdb.d
+    ports:
+      - "27017:27017"
+    networks:
+      - cyberrakshak-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: cyberrakshak-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - cyberrakshak-network
+
+  # AI Service
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: cyberrakshak-ai
+    restart: unless-stopped
+    environment:
+      - PYTHONPATH=/app
+    ports:
+      - "8000:8000"
+    networks:
+      - cyberrakshak-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../docker/backend.Dockerfile
+    container_name: cyberrakshak-backend
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://admin:cyberrakshak2024@mongodb:27017/cyberrakshak?authSource=admin
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=cyberrakshak-production-secret-key-2024
+      - FRONTEND_URL=http://localhost:3000
+    ports:
+      - "5003:5003"
+    depends_on:
+      - mongodb
+      - redis
+      - ai-service
+    networks:
+      - cyberrakshak-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../docker/frontend.Dockerfile
+    container_name: cyberrakshak-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - cyberrakshak-network
+
+volumes:
+  mongodb_data:
+  redis_data:
+
+networks:
+  cyberrakshak-network:
+    driver: bridge
